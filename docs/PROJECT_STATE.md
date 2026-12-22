@@ -3,3 +3,6 @@ Incremental update over v0.3b. Adds parcel-specific Oak Street storefront geomet
 
 ## v0.3d
 Restored v0.3b footprints except street-facing edges of 12218/12219, aligned approximately to Oak sidewalk based on field feedback. 12225 depth restored; parcel outlines are not used to clamp building geometry. Callahan-style dark storefront and sign are provisional. Other landmarks deferred pending reliable placement.
+
+## v0.4
+12218 split at an estimated 56% of its depth from west to east: rear 3.5m, front 8.2m; external footprint unchanged. Mural only on front section. Adds procedural atmospheric sky, clouds, improved sunlight and shadows, brass/copper fixtures, animated gears and rooftop steam in geographic mode. All other building coordinates unchanged. Split location and creative fixtures are provisional. Browser performance and rendering not tested.
