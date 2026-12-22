@@ -1,11 +1,150 @@
-import * as THREE from 'three';
-export function immersion(scene,camera,data){
- const b=data.buildings.find(b=>b.parcelId==='12230');
- if(b){const a=b.footprint[0],q=b.footprint[3],dx=q[0]-a[0],dz=q[1]-a[1],l=Math.hypot(dx,dz);for(const [i,name] of ['train','pecan'].entries()){const tex=new THREE.TextureLoader().load(`./assets/textures/${name}-mural.webp`);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(l/2-.04,b.height-.32),new THREE.MeshStandardMaterial({map:tex,roughness:.95}));const t=(i+.5)/2;mesh.position.set(a[0]+dx*t-.04,b.height/2,a[1]+dz*t);mesh.rotation.y=-Math.PI/2-Math.atan2(dx,dz);scene.add(mesh);}}
- const sky=scene.children.find(o=>o.material?.uniforms?.sunPosition),sun=scene.children.find(o=>o.isDirectionalLight);let seed=321;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;const pts=[];for(let i=0;i<1500;i++){const y=rand(),a=rand()*Math.PI*2,r=Math.sqrt(1-y*y);pts.push(420*r*Math.cos(a),420*y,420*r*Math.sin(a));}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));const sm=new THREE.PointsMaterial({color:0xdce7ff,size:1.15,transparent:true,opacity:0,depthWrite:false,fog:false,toneMapped:false});const stars=new THREE.Points(geo,sm);stars.renderOrder=2;scene.add(stars);
- const moon=new THREE.Mesh(new THREE.SphereGeometry(6,24,16),new THREE.MeshBasicMaterial({color:0xe3e9f4,fog:false,toneMapped:false}));moon.position.set(-150,210,-240);scene.add(moon);const moonlight=new THREE.DirectionalLight(0x8da9ef,0);moonlight.position.copy(moon.position);scene.add(moonlight);
- const root=new THREE.Group();root.position.set(-105,0,-24);scene.add(root);const iron=new THREE.MeshStandardMaterial({color:0x35423e,metalness:.55,roughness:.4}), brass=new THREE.MeshStandardMaterial({color:0xb88b43,metalness:.65,roughness:.35});function part(g,m,x,y,z){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;root.add(o);return o;}part(new THREE.BoxGeometry(2.6,.35,1.2),iron,0,.18,0);part(new THREE.CylinderGeometry(.45,.45,1.4,20),brass,0,1,0);const wheels=[];for(const [x,r] of [[-.72,.56],[.27,.43]]){const w=new THREE.Group();w.position.set(x,1.3,.66);root.add(w);w.add(new THREE.Mesh(new THREE.TorusGeometry(r,.065,8,32),brass));for(let j=0;j<16;j++){const a=j*Math.PI/8;const t=new THREE.Mesh(new THREE.BoxGeometry(.16,.11,.12),brass);t.position.set(Math.cos(a)*r,Math.sin(a)*r,0);t.rotation.z=a;w.add(t);}for(let j=0;j<3;j++){const t=new THREE.Mesh(new THREE.BoxGeometry(r*1.8,.06,.09),iron);t.rotation.z=j*Math.PI/3;w.add(t);}wheels.push(w);}
- let ac,master,trainGain,trainPan,steamGain,steamPan,enabled=false,lastWhistle=-100,time=0;const button=document.createElement('button');button.textContent='Spatial sound: off';document.querySelector('#hud').append(button);function source(freq,type,gain,pan){const o=ac.createOscillator();o.type=type;o.frequency.value=freq;o.connect(gain);o.start();}button.onclick=async()=>{try{if(!ac){ac=new AudioContext();master=ac.createGain();master.gain.value=.3;master.connect(ac.destination);trainGain=ac.createGain();trainPan=ac.createStereoPanner();trainGain.connect(trainPan).connect(master);source(48,'triangle',trainGain);steamGain=ac.createGain();steamPan=ac.createStereoPanner();steamGain.connect(steamPan).connect(master);const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=ac.createBufferSource();n.buffer=buf;n.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1300;n.connect(f).connect(steamGain);n.start();}enabled=!enabled;if(enabled)await ac.resume();else await ac.suspend();button.textContent=`Spatial sound: ${enabled?'on':'off'}`;}catch(e){button.textContent='Audio unavailable';}};
- function spatial(pos,g,p,volume){const v=pos.clone().sub(camera.position),dist=v.length(),right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);p.pan.value=THREE.MathUtils.clamp(v.normalize().dot(right),-1,1);g.gain.value=volume/(1+(dist/18)**2);return dist;}
- return dt=>{time+=dt;const night=1-THREE.MathUtils.clamp(sun.intensity/2.8,0,1);sm.opacity=night*night*.9;moon.visible=night>.65;moonlight.intensity=night*.32;if(scene.userData.windowMaterial)scene.userData.windowMaterial.emissiveIntensity=night*1.1;wheels[0].rotation.z+=dt*.7;wheels[1].rotation.z-=dt*.91;if(enabled){spatial(root.position,steamGain,steamPan,.08);const train=scene.userData.train;if(train){const dist=spatial(train.position,trainGain,trainPan,.25*(.55+.45*Math.sin(time*12)**2));if(dist<65&&time-lastWhistle>35){lastWhistle=time;const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(420,ac.currentTime);o.frequency.linearRampToValueAtTime(360,ac.currentTime+1.5);g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.15,ac.currentTime+.2);g.gain.linearRampToValueAtTime(0,ac.currentTime+1.7);o.connect(g).connect(trainPan);o.start();o.stop(ac.currentTime+1.8);}}}};
+import * as THREE from "three";
+export function immersion(scene, camera, obstacles) {
+  const root = new THREE.Group();
+  root.position.set(-105, 0, -24);
+  obstacles.push(
+    new THREE.Box3().setFromCenterAndSize(
+      new THREE.Vector3(-105, 1, -24),
+      new THREE.Vector3(2.6, 2, 1.5),
+    ),
+  );
+  scene.add(root);
+  const iron = new THREE.MeshStandardMaterial({
+      color: 0x35423e,
+      metalness: 0.55,
+      roughness: 0.4,
+    }),
+    brass = new THREE.MeshStandardMaterial({
+      color: 0xb88b43,
+      metalness: 0.65,
+      roughness: 0.35,
+    });
+  function part(g, m, x, y, z) {
+    const o = new THREE.Mesh(g, m);
+    o.position.set(x, y, z);
+    o.castShadow = true;
+    root.add(o);
+    return o;
+  }
+  part(new THREE.BoxGeometry(2.6, 0.35, 1.2), iron, 0, 0.18, 0);
+  part(new THREE.CylinderGeometry(0.45, 0.45, 1.4, 20), brass, 0, 1, 0);
+  const wheels = [];
+  for (const [x, r] of [
+    [-0.72, 0.56],
+    [0.27, 0.43],
+  ]) {
+    const w = new THREE.Group();
+    w.position.set(x, 1.3, 0.66);
+    root.add(w);
+    w.add(new THREE.Mesh(new THREE.TorusGeometry(r, 0.065, 8, 32), brass));
+    for (let j = 0; j < 16; j++) {
+      const a = (j * Math.PI) / 8;
+      const t = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.11, 0.12), brass);
+      t.position.set(Math.cos(a) * r, Math.sin(a) * r, 0);
+      t.rotation.z = a;
+      w.add(t);
+    }
+    for (let j = 0; j < 3; j++) {
+      const t = new THREE.Mesh(
+        new THREE.BoxGeometry(r * 1.8, 0.06, 0.09),
+        iron,
+      );
+      t.rotation.z = (j * Math.PI) / 3;
+      w.add(t);
+    }
+    wheels.push(w);
+  }
+  let ac,
+    master,
+    trainGain,
+    trainPan,
+    steamGain,
+    steamPan,
+    enabled = false,
+    lastWhistle = -100,
+    time = 0;
+  const button = document.querySelector("#sound");
+  function source(freq, type, gain, pan) {
+    const o = ac.createOscillator();
+    o.type = type;
+    o.frequency.value = freq;
+    o.connect(gain);
+    o.start();
+  }
+  button.onclick = async () => {
+    try {
+      if (!ac) {
+        ac = new AudioContext();
+        master = ac.createGain();
+        master.gain.value = 0.3;
+        master.connect(ac.destination);
+        trainGain = ac.createGain();
+        trainGain.gain.value = 0;
+        trainPan = ac.createStereoPanner();
+        trainGain.connect(trainPan).connect(master);
+        source(48, "triangle", trainGain);
+        steamGain = ac.createGain();
+        steamGain.gain.value = 0;
+        steamPan = ac.createStereoPanner();
+        steamGain.connect(steamPan).connect(master);
+        const buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate),
+          d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const n = ac.createBufferSource();
+        n.buffer = buf;
+        n.loop = true;
+        const f = ac.createBiquadFilter();
+        f.type = "bandpass";
+        f.frequency.value = 1300;
+        n.connect(f).connect(steamGain);
+        n.start();
+      }
+      enabled = !enabled;
+      if (enabled) await ac.resume();
+      else await ac.suspend();
+      button.setAttribute("aria-pressed", String(enabled));
+      button.title = enabled ? "Mute sound" : "Enable sound";
+    } catch (e) {
+      button.textContent = "Audio unavailable";
+    }
+  };
+  function spatial(pos, g, p, volume) {
+    const v = pos.clone().sub(camera.position),
+      dist = v.length(),
+      right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+    p.pan.value = THREE.MathUtils.clamp(v.normalize().dot(right), -1, 1);
+    g.gain.value = volume / (1 + (dist / 18) ** 2);
+    return dist;
+  }
+  return (dt) => {
+    time += dt;
+    wheels[0].rotation.z += dt * 0.7;
+    wheels[1].rotation.z -= dt * 0.91;
+    if (enabled) {
+      spatial(root.position, steamGain, steamPan, 0.08);
+      const train = scene.userData.train;
+      if (train) {
+        const dist = spatial(
+          train.position,
+          trainGain,
+          trainPan,
+          0.25 * (0.55 + 0.45 * Math.sin(time * 12) ** 2),
+        );
+        if (dist < 65 && time - lastWhistle > 35) {
+          lastWhistle = time;
+          const o = ac.createOscillator(),
+            g = ac.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(420, ac.currentTime);
+          o.frequency.linearRampToValueAtTime(360, ac.currentTime + 1.5);
+          g.gain.setValueAtTime(0, ac.currentTime);
+          g.gain.linearRampToValueAtTime(0.15, ac.currentTime + 0.2);
+          g.gain.linearRampToValueAtTime(0, ac.currentTime + 1.7);
+          o.connect(g).connect(trainPan);
+          o.start();
+          o.stop(ac.currentTime + 1.8);
+        }
+      }
+    }
+  };
 }

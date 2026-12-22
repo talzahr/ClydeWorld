@@ -1,14 +1,23 @@
-# ClydeWorld v0.3c
-Incremental update over v0.3b. Adds parcel-specific Oak Street storefront geometry, procedural brick materials, awnings, upper windows and sidewalk aprons; extends selected west-side footprints to parcel frontage, preserving parcel outlines. Bulldog mural uses a perspective-adjusted crop from the supplied photograph on north wall of 12218. Source top is clipped; texture is approximate. Other storefronts are artistic interpretations, not exact replicas. No new dependencies. Existing controls, parcel toggle and demo preserved. City Hall and bandstand mural remain pending; barber shop and caboose location undecided. Browser rendering not verified. Extract over repository root and refresh.
+# ClydeWorld v0.8 • Robert & Rivet
 
-## v0.3d
-Restored v0.3b footprints except street-facing edges of 12218/12219, aligned approximately to Oak sidewalk based on field feedback. 12225 depth restored; parcel outlines are not used to clamp building geometry. Callahan-style dark storefront and sign are provisional. Other landmarks deferred pending reliable placement.
+This ZIP contains the entire playable web tree. It also overlays the supplied v0.7 files. The update leaves Git metadata, the local import utility, the project license and personal settings alone. Existing game files with matching paths will be replaced. Checkpoint local edits before applying it.
 
-## v0.4
-12218 split at an estimated 56% of its depth from west to east: rear 3.5m, front 8.2m; external footprint unchanged. Mural only on front section. Adds procedural atmospheric sky, clouds, improved sunlight and shadows, brass/copper fixtures, animated gears and rooftop steam in geographic mode. All other building coordinates unchanged. Split location and creative fixtures are provisional. Browser performance and rendering not tested.
+## What's changed
 
-## v0.5
-Corrects Callahan sign orientation by turning the plane toward the exterior. Adds Victorian trim, brackets, illuminated fixtures, a procedural locomotive and three cars following the existing track, smoke, and a time cycle (T changes preset, Y toggles automatic time). Geographic JSON unchanged. Artistic details and train are fictional; browser and performance testing pending.
+- New original 3D railroad guide and bulldog. Choose Talk to Robert or walk close and press E. Three short scripted conversations work offline.
+- Eight arrival points, a sunset opening, gold and teal controls, opt-in sound and a separate link to the early demo.
+- Restored 12221, 12162 and 12164. Separated 12224 from 12225, with CALLAHAN facing Oak. The existing dark corner stays at the sidewalk. The west passage is about 4.9 metres wide and the Jitters lane is about 4.7 metres wide.
+- New pavilion on 12232 with a working local-time clock, a short footbridge and two framed mural panels to the east. The sky clock is independent of the dial.
+- New storefront details, display windows, brass machinery, sky and shadows. Eight nearby lights cast warm pools. String lights and more distant lanterns use simpler glowing geometry.
+- Original three mural textures retained. The three supplied photographs used by earlier releases are represented by those existing textures.
+- Local Three.js and pointer controls. No external scripts, large source photographs or CAD screenshots are required to play.
 
-## v0.6
-Adds eight nearest-camera real street lights, emissive lamp bulbs, denser tree crowns, provisional pocket plaza with octagonal bandstand, benches, planters, working local-time clock and rotating gear, and opt-in synthesized ambient wind/mechanical hum. No geographic changes: S 2nd Street and its alley are not present in current geographic JSON, so correction requires identification or mapping rather than moving buildings. Plaza is fictional and selected from clear candidate sites. Audio is not spatial and does not yet include train whistle. Browser testing pending.
+## Checks and limits
+
+The release work used all ten supplied update packages, two historical context exports, the earlier utility, and 71 visual references. See GEOGRAPHY.md for the photo log. Archive integrity, local module syntax and references, spawn clearance, both passages, selected building collisions, movement, guide choices, train travel, light selection, time states, audio switching and parcel toggling were checked. The eight downtown views and legacy demo were inspected in Chromium with software WebGL. Controlled frame stepping was used for rendering checks. Run the six structural checks again with `python tests/check_world.py`.
+
+Windows-specific input, the actual speaker mix, GPU frame rate and full-route stability on the target computer still need a local play session. Locations and textures are interpretive. Many secondary buildings are simple shells. There is no live model call, enterable shop, economic system or construction gameplay yet.
+
+## Earlier releases
+
+The first two builds established the walkable test street. The 0.3 builds introduced the map, real shop references and Bulldog artwork. Versions 0.4 through 0.6 added the split-height wall, lighting, train and time controls. Version 0.7 relocated the pavilion to the west, added mural imagery, a small machine, spatial sound and night-sky elements. The 0.8 scene supersedes those earlier geographic implementations and retains the original demo.

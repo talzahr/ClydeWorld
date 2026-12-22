@@ -1,1 +1,114 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClydeWorld</title><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body><div id="hud"><strong>CLYDEWORLD</strong><span>Experimental steampunk streetscape</span><button id="start">Enter world</button><small>WASD to walk · Mouse to look · Esc to release</small><div id="error" role="alert"></div></div><script type="module">import('./src/main.js').catch(e=>document.querySelector('#error').textContent=e.message)</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ClydeWorld · A Texas Clockwork Town</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.min.js",
+          "three/addons/controls/PointerLockControls.js": "./vendor/PointerLockControls.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="hud">
+      <header>
+        <div class="brand">
+          <svg
+            viewBox="0 0 104 54"
+            width="84"
+            height="48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+          >
+            <path
+              d="M34 20H2l7 6h25M34 31H12l7 5h17M38 41H23l6 4h13M70 20h32l-7 6H70m0 5h22l-7 5H68m-2 5h15l-6 4H62"
+              fill="currentColor"
+              stroke="none"
+            />
+            <circle cx="52" cy="27" r="20" />
+            <circle
+              cx="52"
+              cy="27"
+              r="23"
+              stroke-width="4"
+              stroke-dasharray="5 5.3"
+            />
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M52 12l3.6 10.4H67L58 29l3.5 11L52 33l-9.5 7L46 29l-9-6.6h11.4z"
+            />
+          </svg>
+          <span>CLYDE FULL STEAM</span>
+        </div>
+        <div id="tools">
+          <button id="time" title="Change time (T)">Sunset</button
+          ><button id="cycle" title="Automatic clock (Y)" aria-pressed="false">
+            Auto</button
+          ><button id="parcels" title="Parcel lines (P)" aria-pressed="false">
+            Parcels</button
+          ><button
+            id="sound"
+            title="Enable sound"
+            aria-label="Sound"
+            aria-pressed="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M3 9h4l5-4v14l-5-4H3Z" />
+              <path class="muted" d="m16 9 6 6m0-6-6 6" />
+              <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section id="intro">
+        <div class="overline">CALLAHAN COUNTY <b>✦</b> TEXAS</div>
+        <h1>ClydeWorld</h1>
+        <div class="rule"><i></i>◆<i></i></div>
+        <p id="description">
+          Meet Robert Clyde and his bulldog, Rivet, on a walk through a
+          clockwork West Texas.
+        </p>
+        <button id="start" disabled>Preparing town…</button>
+        <button id="meet" hidden>Talk to Robert</button>
+        <div class="hint">
+          <kbd>WASD</kbd> Walk &nbsp; <kbd>Mouse</kbd> Look &nbsp;
+          <kbd>Esc</kbd> Menu
+        </div>
+      </section>
+      <footer>
+        <nav id="stops" aria-label="Travel to a landmark"></nav>
+        <a id="demo" href="?world=demo">Original demo ↗</a>
+      </footer>
+    </div>
+    <div id="location"></div>
+    <div id="reticle"></div>
+    <div id="prompt" hidden><kbd>E</kbd> Talk to Robert Clyde</div>
+    <article id="talk" hidden>
+      <div class="overline">ROBERT CLYDE <b>✦</b> RAILROAD GUIDE</div>
+      <p id="line"></p>
+      <div id="topics"></div>
+    </article>
+    <div id="error" role="alert"></div>
+    <script type="module">
+      import("./src/main.js").catch((e) => {
+        document.querySelector("#error").textContent = e.message;
+        console.error(e);
+      });
+    </script>
+  </body>
+</html>

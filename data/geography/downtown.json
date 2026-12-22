@@ -1,7 +1,7 @@
 {
-  "version": "0.3d",
+  "version": "0.8",
   "units": "meters",
-  "reference": "Manual approximate digitization of supplied CAD street map; not survey or cadastral data",
+  "reference": "Straightened local grid estimated from supplied CAD maps, aerials and street views. Creative dimensions, not survey data.",
   "roads": [
     {
       "name": "N 1st Street",
@@ -81,8 +81,8 @@
           -268.43
         ],
         [
-          0.0,
-          0.0
+          0.14,
+          5.4
         ]
       ],
       "width": 13
@@ -203,23 +203,23 @@
       "parcelId": "12212",
       "footprint": [
         [
-          12.22,
-          -37.62
+          11,
+          -38.4
         ],
         [
-          47.98,
-          -37.74
+          48,
+          -38.4
         ],
         [
-          48.0,
-          -32.05
+          48,
+          -31.85
         ],
         [
-          12.23,
-          -31.93
+          11,
+          -31.85
         ]
       ],
-      "height": 4,
+      "height": 4.8,
       "kind": "commercial",
       "frontEdge": 3
     },
@@ -228,23 +228,23 @@
       "parcelId": "12213",
       "footprint": [
         [
-          12.1,
-          -44.92
+          11.1,
+          -46.66
         ],
         [
           47.86,
-          -45.03
+          -46.66
         ],
         [
-          47.88,
-          -38.53
+          47.86,
+          -38.44
         ],
         [
-          12.12,
-          -38.42
+          11.1,
+          -38.44
         ]
       ],
-      "height": 4,
+      "height": 4.7,
       "kind": "commercial",
       "frontEdge": 3
     },
@@ -273,27 +273,27 @@
       "kind": "commercial"
     },
     {
-      "id": "b-12225-4",
-      "parcelId": "12225",
+      "id": "b-12224-corner",
+      "parcelId": "12224",
       "footprint": [
         [
-          -40.71,
-          -24.66
+          -38,
+          -24.95
         ],
         [
           -13.08,
-          -24.75
+          -24.95
         ],
         [
-          -13.02,
+          -13.08,
           -7.28
         ],
         [
-          -40.66,
-          -7.19
+          -38,
+          -7.28
         ]
       ],
-      "height": 5,
+      "height": 4.8,
       "kind": "commercial",
       "frontEdge": 1
     },
@@ -302,23 +302,23 @@
       "parcelId": "12223",
       "footprint": [
         [
-          -40.87,
-          -34.39
+          -41,
+          -35
         ],
         [
           -13.24,
-          -34.48
+          -35
         ],
         [
-          -13.2,
-          -25.13
+          -13.24,
+          -24.98
         ],
         [
-          -40.84,
-          -25.05
+          -41,
+          -24.98
         ]
       ],
-      "height": 4,
+      "height": 5.6,
       "kind": "commercial",
       "frontEdge": 1
     },
@@ -327,23 +327,23 @@
       "parcelId": "12222",
       "footprint": [
         [
-          -40.24,
-          -44.27
+          -41,
+          -46
         ],
         [
-          -14.23,
-          -44.35
+          -13.42,
+          -46
         ],
         [
-          -14.2,
-          -35.41
+          -13.42,
+          -35.02
         ],
         [
-          -40.21,
-          -35.33
+          -41,
+          -35.02
         ]
       ],
-      "height": 4,
+      "height": 5.35,
       "kind": "commercial",
       "frontEdge": 1
     },
@@ -352,24 +352,25 @@
       "parcelId": "12227",
       "footprint": [
         [
-          -62.16,
-          -32.93
+          -63.5,
+          -33
         ],
         [
-          -47.93,
-          -32.98
+          -47.86,
+          -33
         ],
         [
-          -47.85,
-          -6.56
+          -47.86,
+          -7.3
         ],
         [
-          -62.07,
-          -6.51
+          -63.5,
+          -7.3
         ]
       ],
-      "height": 4,
-      "kind": "commercial"
+      "height": 5,
+      "kind": "commercial",
+      "frontEdge": 2
     },
     {
       "id": "b-12230-8",
@@ -380,20 +381,21 @@
           -30.75
         ],
         [
-          -66.24,
-          -30.82
+          -71.7,
+          -30.75
         ],
         [
-          -66.16,
-          -3.99
+          -71.7,
+          -7.33
         ],
         [
-          -87.29,
-          -3.92
+          -87.38,
+          -7.33
         ]
       ],
-      "height": 4,
-      "kind": "commercial"
+      "height": 5,
+      "kind": "commercial",
+      "frontEdge": 2
     },
     {
       "id": "b-12232-9",
@@ -440,8 +442,9 @@
           -7.76
         ]
       ],
-      "height": 5,
-      "kind": "commercial"
+      "height": 4,
+      "kind": "commercial",
+      "frontEdge": 2
     },
     {
       "id": "b-122440-11",
@@ -465,7 +468,8 @@
         ]
       ],
       "height": 5,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 2
     },
     {
       "id": "b-12241-12",
@@ -489,7 +493,8 @@
         ]
       ],
       "height": 5,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 2
     },
     {
       "id": "b-12245-13",
@@ -513,7 +518,8 @@
         ]
       ],
       "height": 4,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 2
     },
     {
       "id": "b-12242-14",
@@ -739,23 +745,23 @@
       "parcelId": "12220",
       "footprint": [
         [
-          -33.25,
-          -79.3
+          -37,
+          -79
         ],
         [
-          -15.77,
-          -79.36
+          -11.55,
+          -79
         ],
         [
-          -15.72,
-          -65.14
+          -11.55,
+          -58.59
         ],
         [
-          -33.2,
-          -65.08
+          -37,
+          -58.59
         ]
       ],
-      "height": 5,
+      "height": 5.15,
       "kind": "commercial",
       "frontEdge": 1
     },
@@ -780,7 +786,7 @@
           -79.68
         ]
       ],
-      "height": 5,
+      "height": 4.7,
       "kind": "commercial",
       "frontEdge": 3
     },
@@ -815,22 +821,22 @@
       "footprint": [
         [
           9.74,
-          -68.89
-        ],
-        [
-          39.41,
-          -68.98
+          -69.95
         ],
         [
           39.45,
-          -54.76
+          -69.95
         ],
         [
-          9.78,
-          -54.66
+          39.45,
+          -51.38
+        ],
+        [
+          9.74,
+          -51.38
         ]
       ],
-      "height": 4,
+      "height": 4.2,
       "kind": "commercial",
       "frontEdge": 3
     },
@@ -880,7 +886,8 @@
         ]
       ],
       "height": 4,
-      "kind": "background"
+      "kind": "background",
+      "frontEdge": 1
     },
     {
       "id": "b-12165-29",
@@ -904,7 +911,8 @@
         ]
       ],
       "height": 4,
-      "kind": "background"
+      "kind": "background",
+      "frontEdge": 1
     },
     {
       "id": "b-12163-30",
@@ -928,7 +936,8 @@
         ]
       ],
       "height": 4,
-      "kind": "background"
+      "kind": "background",
+      "frontEdge": 1
     },
     {
       "id": "b-12161-31",
@@ -951,8 +960,9 @@
           -193.65
         ]
       ],
-      "height": 5,
-      "kind": "background"
+      "height": 5.8,
+      "kind": "background",
+      "frontEdge": 1
     },
     {
       "id": "b-12167-32",
@@ -1047,8 +1057,9 @@
           -198.75
         ]
       ],
-      "height": 7,
-      "kind": "background"
+      "height": 5.4,
+      "kind": "background",
+      "frontEdge": 3
     },
     {
       "id": "b-12179-36",
@@ -1096,7 +1107,8 @@
         ]
       ],
       "height": 6,
-      "kind": "background"
+      "kind": "background",
+      "frontEdge": 3
     },
     {
       "id": "b-12178-38",
@@ -1120,7 +1132,8 @@
         ]
       ],
       "height": 6,
-      "kind": "background"
+      "kind": "background",
+      "frontEdge": 3
     },
     {
       "id": "b-12176-39",
@@ -1144,7 +1157,8 @@
         ]
       ],
       "height": 3,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 3
     },
     {
       "id": "b-12175-40",
@@ -1528,6 +1542,131 @@
         ]
       ],
       "height": 3.5,
+      "kind": "commercial"
+    },
+    {
+      "id": "b-12225-infill",
+      "parcelId": "12225",
+      "footprint": [
+        [
+          -47.8,
+          -25
+        ],
+        [
+          -38.02,
+          -25
+        ],
+        [
+          -38.02,
+          -7.27
+        ],
+        [
+          -47.8,
+          -7.27
+        ]
+      ],
+      "height": 4.5,
+      "frontEdge": 2,
+      "kind": "commercial"
+    },
+    {
+      "id": "b-12221-infill",
+      "parcelId": "12221",
+      "footprint": [
+        [
+          -36,
+          -58.55
+        ],
+        [
+          -11.95,
+          -58.55
+        ],
+        [
+          -11.95,
+          -50.9
+        ],
+        [
+          -36,
+          -50.9
+        ]
+      ],
+      "height": 4.6,
+      "frontEdge": 1,
+      "kind": "commercial"
+    },
+    {
+      "id": "b-studio-infill",
+      "parcelId": "studio",
+      "footprint": [
+        [
+          -71.65,
+          -31
+        ],
+        [
+          -63.55,
+          -31
+        ],
+        [
+          -63.55,
+          -7.32
+        ],
+        [
+          -71.65,
+          -7.32
+        ]
+      ],
+      "height": 4.6,
+      "frontEdge": 2,
+      "kind": "commercial"
+    },
+    {
+      "id": "b-12164-infill",
+      "parcelId": "12164",
+      "footprint": [
+        [
+          -52,
+          -153.9
+        ],
+        [
+          -16.5,
+          -153.9
+        ],
+        [
+          -16.5,
+          -145.08
+        ],
+        [
+          -52,
+          -145.08
+        ]
+      ],
+      "height": 4.35,
+      "frontEdge": 1,
+      "kind": "commercial"
+    },
+    {
+      "id": "b-12162-infill",
+      "parcelId": "12162",
+      "footprint": [
+        [
+          -44,
+          -193.45
+        ],
+        [
+          -23.65,
+          -193.45
+        ],
+        [
+          -23.65,
+          -181
+        ],
+        [
+          -44,
+          -181
+        ]
+      ],
+      "height": 3.6,
+      "frontEdge": 1,
       "kind": "commercial"
     }
   ],
@@ -1970,6 +2109,69 @@
         [
           58.97,
           -50.66
+        ]
+      ]
+    },
+    {
+      "id": "12224",
+      "outline": [
+        [
+          -38,
+          -24.95
+        ],
+        [
+          -13.08,
+          -24.95
+        ],
+        [
+          -13.08,
+          -7.28
+        ],
+        [
+          -38,
+          -7.28
+        ]
+      ]
+    },
+    {
+      "id": "12164",
+      "outline": [
+        [
+          -52,
+          -153.9
+        ],
+        [
+          -16.5,
+          -153.9
+        ],
+        [
+          -16.5,
+          -145.08
+        ],
+        [
+          -52,
+          -145.08
+        ]
+      ]
+    },
+    {
+      "id": "12162",
+      "outline": [
+        [
+          -44,
+          -193.45
+        ],
+        [
+          -23.65,
+          -193.45
+        ],
+        [
+          -23.65,
+          -181
+        ],
+        [
+          -44,
+          -181
         ]
       ]
     }
