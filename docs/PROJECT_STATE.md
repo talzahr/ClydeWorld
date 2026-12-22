@@ -1,2 +1,5 @@
 # ClydeWorld v0.3c
 Incremental update over v0.3b. Adds parcel-specific Oak Street storefront geometry, procedural brick materials, awnings, upper windows and sidewalk aprons; extends selected west-side footprints to parcel frontage, preserving parcel outlines. Bulldog mural uses a perspective-adjusted crop from the supplied photograph on north wall of 12218. Source top is clipped; texture is approximate. Other storefronts are artistic interpretations, not exact replicas. No new dependencies. Existing controls, parcel toggle and demo preserved. City Hall and bandstand mural remain pending; barber shop and caboose location undecided. Browser rendering not verified. Extract over repository root and refresh.
+
+## v0.3d
+Restored v0.3b footprints except street-facing edges of 12218/12219, aligned approximately to Oak sidewalk based on field feedback. 12225 depth restored; parcel outlines are not used to clamp building geometry. Callahan-style dark storefront and sign are provisional. Other landmarks deferred pending reliable placement.
