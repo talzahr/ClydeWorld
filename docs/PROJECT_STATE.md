@@ -1,2 +1,3 @@
-# Project state
-v0.3a: geographic blockout, approximate streets, railroad, building shells, selected parcel outlines. v0.2 steampunk demo retained at ?world=demo. Next v0.3b: refine roofs, heights, sidewalks, parking and vegetation; v0.3c: field-photo facades. Browser runtime validation pending.
+# ClydeWorld v0.3b
+Incremental update to v0.3a. Preserves road and parcel coordinates, footprints, railroad, controls and demo mode. Adds procedural parapets, generic glazing, raised sidewalks, indicative angled parking, decorative lamps, trees and provisional water tower. Parcel 12218 height estimated from two-story mural photos. All new dimensions and tower location are illustrative, not surveyed. Storefront identity, murals, benches, planters and detailed roof profiles remain pending. No caboose relocation yet.
+Install by extracting over v0.3a repository root, then use existing local server and refresh. P toggles parcel outlines. Browser rendering not verified in build environment.

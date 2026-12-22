@@ -1,5 +1,5 @@
 {
-  "version": "0.3a",
+  "version": "0.3b",
   "units": "meters",
   "reference": "Manual approximate digitization of supplied CAD street map; not survey or cadastral data",
   "roads": [
@@ -698,7 +698,7 @@
           -93.15
         ]
       ],
-      "height": 4,
+      "height": 8.2,
       "kind": "commercial"
     },
     {
