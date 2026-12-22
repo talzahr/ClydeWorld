@@ -1,2 +1,2 @@
-# ClydeWorld v0.2 — The Age of Steam
-Procedural Victorian facades, masonry textures, copper pipes, rotating gears, rooftop boilers, steam sprites and upgraded streetlights. Existing first-person controls and building footprints retained. Three.js r170 via CDN; desktop browser; no external art assets. Next: geographic Clyde layout and reference-based buildings. Browser rendering of this update awaits local testing.
+# Project state
+v0.3a: geographic blockout, approximate streets, railroad, building shells, selected parcel outlines. v0.2 steampunk demo retained at ?world=demo. Next v0.3b: refine roofs, heights, sidewalks, parking and vegetation; v0.3c: field-photo facades. Browser runtime validation pending.
