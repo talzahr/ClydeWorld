@@ -1,0 +1,2 @@
+import {createRenderer} from './engine/renderer.js';import {createControls} from './engine/controls.js';import {buildings} from './world/buildings.js';import {streets} from './world/streets.js';
+const {scene,camera,renderer}=createRenderer();streets(scene);const obstacles=buildings(scene);const update=createControls(camera,renderer.domElement,obstacles);let last=performance.now();renderer.setAnimationLoop(now=>{update(Math.min((now-last)/1000,.05));last=now;renderer.render(scene,camera)});
