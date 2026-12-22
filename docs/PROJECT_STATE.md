@@ -9,3 +9,6 @@ Restored v0.3b footprints except street-facing edges of 12218/12219, aligned app
 
 ## v0.5
 Corrects Callahan sign orientation by turning the plane toward the exterior. Adds Victorian trim, brackets, illuminated fixtures, a procedural locomotive and three cars following the existing track, smoke, and a time cycle (T changes preset, Y toggles automatic time). Geographic JSON unchanged. Artistic details and train are fictional; browser and performance testing pending.
+
+## v0.6
+Adds eight nearest-camera real street lights, emissive lamp bulbs, denser tree crowns, provisional pocket plaza with octagonal bandstand, benches, planters, working local-time clock and rotating gear, and opt-in synthesized ambient wind/mechanical hum. No geographic changes: S 2nd Street and its alley are not present in current geographic JSON, so correction requires identification or mapping rather than moving buildings. Plaza is fictional and selected from clear candidate sites. Audio is not spatial and does not yet include train whistle. Browser testing pending.
