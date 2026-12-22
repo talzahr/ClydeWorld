@@ -14,7 +14,7 @@ export function revival(scene,data){
  }
  // A train follows the existing mapped track; no building or road coordinates are modified.
  const [a,b]=data.railroad,dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),ux=dx/len,uz=dz/len;
- const train=new THREE.Group();scene.add(train);train.rotation.y=-Math.atan2(dz,dx);const wheels=[];
+ const train=new THREE.Group();scene.userData.train=train;scene.add(train);train.rotation.y=-Math.atan2(dz,dx);const wheels=[];
  function wheel(x,y,z,r){const pivot=new THREE.Group();pivot.position.set(x,y,z);train.add(pivot);const disk=C(pivot,iron,0,0,0,r,.16);disk.rotation.x=Math.PI/2;for(let i=0;i<8;i++){const s=B(pivot,brass,0,0,0,r*1.65,.055,.18);s.rotation.z=i*Math.PI/4;}wheels.push({pivot,r});}
  B(train,iron,0,1.05,0,8,.45,2.5);const boiler=C(train,iron,.9,2.15,0,.83,4.7);boiler.rotation.z=Math.PI/2;for(const x of [-1,.6,2.1]){const ring=C(train,brass,x,2.15,0,.86,.13);ring.rotation.z=Math.PI/2;}B(train,red,-2.5,2.35,0,2.2,2.5,2.45);B(train,iron,-2.5,3.65,0,2.55,.18,2.8);for(const z of [-1.24,1.24])B(train,glass,-2.5,2.8,z,1.2,.65,.06);C(train,iron,2.45,3.3,0,.25,1.2);C(train,brass,2.45,3.92,0,.39,.16);C(train,brass,.3,3.08,0,.32,.55);B(train,red,4, .85,0,.65,.5,2.7);part(train,ball,glass,3.35,2.45,0,.23,.23,.23);
  for(const x of [-2.6,-.7,1.2,3])for(const z of [-1.15,1.15])wheel(x,.84,z,x===3?.55:.73);
