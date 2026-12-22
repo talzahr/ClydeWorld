@@ -1,5 +1,5 @@
 {
-  "version": "0.3b",
+  "version": "0.3c",
   "units": "meters",
   "reference": "Manual approximate digitization of supplied CAD street map; not survey or cadastral data",
   "roads": [
@@ -195,7 +195,8 @@
         ]
       ],
       "height": 5,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 3
     },
     {
       "id": "b-12212-1",
@@ -219,7 +220,8 @@
         ]
       ],
       "height": 4,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 3
     },
     {
       "id": "b-12213-2",
@@ -243,7 +245,8 @@
         ]
       ],
       "height": 4,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 3
     },
     {
       "id": "b-12208-3",
@@ -278,11 +281,11 @@
           -24.66
         ],
         [
-          -13.08,
+          -38.0,
           -24.75
         ],
         [
-          -13.02,
+          -37.93,
           -7.28
         ],
         [
@@ -291,7 +294,8 @@
         ]
       ],
       "height": 5,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 1
     },
     {
       "id": "b-12223-5",
@@ -302,11 +306,11 @@
           -34.39
         ],
         [
-          -13.24,
+          -14.17,
           -34.48
         ],
         [
-          -13.2,
+          -14.13,
           -25.13
         ],
         [
@@ -315,7 +319,8 @@
         ]
       ],
       "height": 4,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 1
     },
     {
       "id": "b-12222-6",
@@ -326,11 +331,11 @@
           -44.27
         ],
         [
-          -14.23,
+          -14.0,
           -44.35
         ],
         [
-          -14.2,
+          -13.97,
           -35.41
         ],
         [
@@ -339,7 +344,8 @@
         ]
       ],
       "height": 4,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 1
     },
     {
       "id": "b-12227-7",
@@ -686,11 +692,11 @@
           -100.06
         ],
         [
-          -18.37,
+          -14.41,
           -100.18
         ],
         [
-          -18.34,
+          -14.39,
           -93.27
         ],
         [
@@ -699,7 +705,9 @@
         ]
       ],
       "height": 8.2,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 1,
+      "muralEdge": 0
     },
     {
       "id": "b-12219-22",
@@ -710,11 +718,11 @@
           -93.2
         ],
         [
-          -16.29,
+          -14.4,
           -93.3
         ],
         [
-          -16.25,
+          -14.34,
           -79.08
         ],
         [
@@ -723,7 +731,8 @@
         ]
       ],
       "height": 5,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 1
     },
     {
       "id": "b-12220-23",
@@ -734,11 +743,11 @@
           -79.3
         ],
         [
-          -15.77,
+          -14.45,
           -79.36
         ],
         [
-          -15.72,
+          -14.4,
           -65.14
         ],
         [
@@ -747,7 +756,8 @@
         ]
       ],
       "height": 5,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 1
     },
     {
       "id": "b-12217-24",
@@ -771,7 +781,8 @@
         ]
       ],
       "height": 5,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 3
     },
     {
       "id": "b-12215-25",
@@ -795,7 +806,8 @@
         ]
       ],
       "height": 4,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 3
     },
     {
       "id": "b-12214-26",
@@ -819,7 +831,8 @@
         ]
       ],
       "height": 4,
-      "kind": "commercial"
+      "kind": "commercial",
+      "frontEdge": 3
     },
     {
       "id": "b-12206-27",

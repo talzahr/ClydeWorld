@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {facades,brickMaterial} from './facades.js';
 import {enrich} from './enrichment.js';
 const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9});
 export async function geographic(scene){
@@ -11,9 +12,10 @@ export async function geographic(scene){
  const [a,b]=data.railroad;strip(a,b,12,.03,railbed);const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),nx=-dz/len,nz=dx/len;
  for(const offset of [-2,2]){for(const rail of [-.72,.72]){const t=offset+rail;strip([a[0]+nx*t,a[1]+nz*t],[b[0]+nx*t,b[1]+nz*t],.09,.19,steel,.13);}const count=Math.floor(len/.75);const sleepers=new THREE.InstancedMesh(box,wood,count);const dummy=new THREE.Object3D();for(let i=0;i<count;i++){const t=i*.75/len;dummy.position.set(a[0]+dx*t+nx*offset,.10,a[1]+dz*t+nz*offset);dummy.rotation.y=-Math.atan2(dz,dx);dummy.scale.set(.22,.13,2.5);dummy.updateMatrix();sleepers.setMatrixAt(i,dummy.matrix);}scene.add(sleepers);}
  const walls=[mat(0xa17d66),mat(0xb8ad98),mat(0x999a92),mat(0xc4b7a3)],roof=mat(0x777a79),obstacles=[];
- for(const [i,b] of data.buildings.entries()){const shape=new THREE.Shape();b.footprint.forEach(([x,z],j)=>j?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();const geo=new THREE.ExtrudeGeometry(shape,{depth:b.height,bevelEnabled:false});geo.rotateX(-Math.PI/2);const mesh=new THREE.Mesh(geo,[roof,walls[i%walls.length]]);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={buildingId:b.id,parcelId:b.parcelId};scene.add(mesh);geo.computeBoundingBox();obstacles.push(geo.boundingBox);}
+ for(const [i,b] of data.buildings.entries()){const shape=new THREE.Shape();b.footprint.forEach(([x,z],j)=>j?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();const geo=new THREE.ExtrudeGeometry(shape,{depth:b.height,bevelEnabled:false});geo.rotateX(-Math.PI/2);const mesh=new THREE.Mesh(geo,[roof,b.frontEdge!==undefined?brickMaterial(b.parcelId):walls[i%walls.length]]);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={buildingId:b.id,parcelId:b.parcelId};scene.add(mesh);geo.computeBoundingBox();obstacles.push(geo.boundingBox);}
  const parcelGroup=new THREE.Group();for(const p of data.parcels){const pts=p.outline.map(([x,z])=>new THREE.Vector3(x,.13,z));pts.push(pts[0]);const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xc59443}));parcelGroup.add(line);}scene.add(parcelGroup);parcelGroup.visible=false;
  const toggle=document.createElement('button');toggle.textContent='Toggle parcel outlines (P)';toggle.onclick=()=>parcelGroup.visible=!parcelGroup.visible;document.querySelector('#hud').append(toggle);addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat)parcelGroup.visible=!parcelGroup.visible;});
  enrich(scene,data,obstacles);
+ facades(scene,data);
  return obstacles;
 }
