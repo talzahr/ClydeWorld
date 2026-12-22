@@ -6,3 +6,6 @@ Restored v0.3b footprints except street-facing edges of 12218/12219, aligned app
 
 ## v0.4
 12218 split at an estimated 56% of its depth from west to east: rear 3.5m, front 8.2m; external footprint unchanged. Mural only on front section. Adds procedural atmospheric sky, clouds, improved sunlight and shadows, brass/copper fixtures, animated gears and rooftop steam in geographic mode. All other building coordinates unchanged. Split location and creative fixtures are provisional. Browser performance and rendering not tested.
+
+## v0.5
+Corrects Callahan sign orientation by turning the plane toward the exterior. Adds Victorian trim, brackets, illuminated fixtures, a procedural locomotive and three cars following the existing track, smoke, and a time cycle (T changes preset, Y toggles automatic time). Geographic JSON unchanged. Artistic details and train are fictional; browser and performance testing pending.
