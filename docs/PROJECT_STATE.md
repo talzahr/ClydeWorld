@@ -1,2 +1,2 @@
-# Project state
-Prototype 0.1: fictional street, eight procedural storefronts, lamps, desktop pointer lock and building collision. Next: verify browser rendering, obtain real reference photographs and street layout, then add detailed modular assets. No real geographic claims, NPCs, audio or Blender assets yet.
+# ClydeWorld v0.2 — The Age of Steam
+Procedural Victorian facades, masonry textures, copper pipes, rotating gears, rooftop boilers, steam sprites and upgraded streetlights. Existing first-person controls and building footprints retained. Three.js r170 via CDN; desktop browser; no external art assets. Next: geographic Clyde layout and reference-based buildings. Browser rendering of this update awaits local testing.
