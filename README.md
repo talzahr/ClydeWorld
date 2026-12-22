@@ -1,4 +1,4 @@
-# ClydeWorld 0.8 • Robert & Rivet
+# ClydeWorld 0.8.1 • Robert & Rivet
 
 A walkable, fictional Victorian version of downtown Clyde, Texas. The default scene opens on Oak Street at sunset. Robert Clyde is an imagined railroad guide inspired by local tradition. Rivet is his bulldog.
 
@@ -21,7 +21,7 @@ Choose a stop at the bottom of the menu, then select **Explore on foot**. Return
 | --- | --- |
 | W A S D | Walk |
 | Shift while moving | Run |
-| Mouse | Look around. Drag if pointer lock is unavailable. |
+| Mouse | Drag to look, or click the scene once for hands-free mouse look. |
 | E near Robert | Start or end the conversation |
 | 1, 2, 3, 4 | Ask about the railway, the town name, the pecan, or leave |
 | T | Change the light preset |

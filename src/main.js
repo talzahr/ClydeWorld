@@ -139,7 +139,8 @@ if (demo) {
     document
       .querySelectorAll("nav button")
       .forEach((b, j) => b.classList.toggle("current", i === j));
-    document.querySelector("#start").textContent = "Explore on foot";
+    const start = document.querySelector("#start");
+    if (!start.disabled) start.textContent = "Explore on foot";
   }
   views.forEach(([name], i) => {
     const b = document.createElement("button");

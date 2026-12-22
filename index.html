@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>ClydeWorld · A Texas Clockwork Town</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./style.css?v=801" />
     <script type="importmap">
       {
         "imports": {
+          "./src/engine/controls.js": "./src/engine/controls.js?v=801",
           "three": "./vendor/three.module.min.js",
           "three/addons/controls/PointerLockControls.js": "./vendor/PointerLockControls.js"
         }
@@ -86,7 +87,7 @@
         <button id="start" disabled>Preparing town…</button>
         <button id="meet" hidden>Talk to Robert</button>
         <div class="hint">
-          <kbd>WASD</kbd> Walk &nbsp; <kbd>Mouse</kbd> Look &nbsp;
+          <kbd>WASD</kbd> Walk &nbsp; <kbd>Drag</kbd> Look &nbsp;
           <kbd>Esc</kbd> Menu
         </div>
       </section>
@@ -105,8 +106,9 @@
     </article>
     <div id="error" role="alert"></div>
     <script type="module">
-      import("./src/main.js").catch((e) => {
-        document.querySelector("#error").textContent = e.message;
+      import("./src/main.js?v=801").catch((e) => {
+        document.querySelector("#start").textContent = "Town unavailable";
+        document.querySelector("#error").textContent = e.message + " — Open through localhost and refresh with Ctrl+F5.";
         console.error(e);
       });
     </script>

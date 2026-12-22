@@ -43,19 +43,42 @@ export function createControls(
     }
     if (!active) close();
   }
-  controls.addEventListener("lock", () => playing(true));
+  const hint = document.querySelector("#location");
+  let timer;
+  function explain(text) {
+    hint.textContent = text;
+    hint.classList.add("visible");
+    clearTimeout(timer);
+    timer = setTimeout(() => hint.classList.remove("visible"), 5200);
+  }
+  controls.addEventListener("lock", () => {
+    if (active) explain("Mouse to look · Esc for menu");
+    else document.exitPointerLock();
+  });
   controls.addEventListener("unlock", () => playing(false));
-  start.disabled = false;
-  start.textContent = "Explore on foot";
+  document.addEventListener("pointerlockerror", () => {
+    if (active) explain("Drag to look · WASD to walk · Esc for menu");
+  });
   start.onclick = () => {
-    document.activeElement.blur();
+    start.blur();
     playing(true);
-    // Some embedded browsers decline lock but still support canvas dragging.
-    canvas.requestPointerLock?.()?.catch?.(() => {});
+    explain("WASD to walk · Drag to look · Click for mouse look");
+  };
+  start.textContent = "Explore on foot";
+  start.disabled = false;
+  let moved = false;
+  canvas.onclick = () => {
+    if (!active || moved || controls.isLocked || !talk.hidden) return;
+    const fallback = () => explain("Drag to look · WASD to walk · Esc for menu");
+    try {
+      if (!canvas.requestPointerLock) return fallback();
+      canvas.requestPointerLock()?.catch(fallback);
+    } catch { fallback(); }
   };
   // Drag look also works where the host browser cannot grant pointer lock.
   canvas.onpointerdown = (e) => {
     if (active && !controls.isLocked && talk.hidden) {
+      moved = false;
       drag = true;
       canvas.setPointerCapture(e.pointerId);
     }
@@ -63,6 +86,7 @@ export function createControls(
   canvas.onlostpointercapture = () => (drag = false);
   canvas.onpointermove = (e) => {
     if (drag && active && talk.hidden && !controls.isLocked) {
+      if (e.movementX || e.movementY) moved = true;
       camera.rotation.order = "YXZ";
       camera.rotation.y -= e.movementX * 0.003;
       camera.rotation.x = T.MathUtils.clamp(
